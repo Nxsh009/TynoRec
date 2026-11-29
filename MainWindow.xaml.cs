@@ -62,7 +62,7 @@ namespace TynoRec
         public string Capture { get; set; } = "wgc";   // "wgc" = Windows Graphics Capture (essayé en premier, repli auto sur ddagrab) ; "dda" = ddagrab uniquement
     }
 
-    class Opt { public string T { get; set; } public Brush C { get; set; } = new SolidColorBrush(Color.FromRgb(0xF1, 0xF4, 0xFA)); public object V { get; set; } public override string ToString() => T; }
+    class Opt { public string T { get; set; } public Brush C { get; set; } = new SolidColorBrush(Color.FromRgb(0xF4, 0xF4, 0xF5)); public object V { get; set; } public override string ToString() => T; }
 
     class ClipMeta { public string Game { get; set; } public double Dur { get; set; } public bool Fav { get; set; } public string Uid { get; set; } public string Title { get; set; } public bool EnhC { get; set; } public bool EnhD { get; set; } }
 
@@ -353,9 +353,9 @@ namespace TynoRec
             for (int i = 0; i < 7; i++)
             {
                 var sp = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, HorizontalAlignment = HorizontalAlignment.Center };
-                sp.Children.Add(new TextBlock { Text = counts[i] > 0 ? counts[i].ToString() : "", FontSize = 11, Foreground = HexBr("#A3AABC"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 4) });
-                sp.Children.Add(new Border { Width = 26, Height = Math.Max(4, 70.0 * counts[i] / max), CornerRadius = new CornerRadius(6), Background = HexBr(i == 6 ? "#4C8DFF" : "#284A8A"), HorizontalAlignment = HorizontalAlignment.Center });
-                sp.Children.Add(new TextBlock { Text = fr.DateTimeFormat.GetAbbreviatedDayName(days[i].DayOfWeek).TrimEnd('.'), FontSize = 11, Foreground = HexBr("#8B93A7"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0) });
+                sp.Children.Add(new TextBlock { Text = counts[i] > 0 ? counts[i].ToString() : "", FontSize = 11, Foreground = HexBr("#9A9AA4"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 4) });
+                sp.Children.Add(new Border { Width = 26, Height = Math.Max(4, 70.0 * counts[i] / max), CornerRadius = new CornerRadius(6), Background = HexBr(i == 6 ? "#7B61FF" : "#3F3590"), HorizontalAlignment = HorizontalAlignment.Center });
+                sp.Children.Add(new TextBlock { Text = fr.DateTimeFormat.GetAbbreviatedDayName(days[i].DayOfWeek).TrimEnd('.'), FontSize = 11, Foreground = HexBr("#7C7C86"), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0) });
                 Grid.SetColumn(sp, i); weekGrid.Children.Add(sp);
             }
             int tot = counts.Sum(); weekTot.Text = tot + (tot > 1 ? " clips" : " clip");
@@ -373,14 +373,14 @@ namespace TynoRec
                 row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto }); row.ColumnDefinitions.Add(new ColumnDefinition()); row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 var ic = GameIcon(gr.Key);
                 UIElement inner = ic != null ? new Image { Source = ic, Margin = new Thickness(4) } : new TextBlock { Text = gr.Key.Substring(0, 1).ToUpper(), FontWeight = FontWeights.Bold, FontSize = 13, Margin = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-                var ib = new Border { Width = 30, Height = 30, CornerRadius = new CornerRadius(8), Background = HexBr("#262D3C"), Margin = new Thickness(0, 0, 12, 0), Child = inner };
+                var ib = new Border { Width = 30, Height = 30, CornerRadius = new CornerRadius(8), Background = HexBr("#27272C"), Margin = new Thickness(0, 0, 12, 0), Child = inner };
                 var mid = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
                 mid.Children.Add(new TextBlock { Text = gr.Key, FontWeight = FontWeights.SemiBold, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 0, 0, 5) });
                 double fr = (double)gr.Count() / mx;
                 var bar = new Grid { Height = 4 };
                 bar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(fr, GridUnitType.Star) }); bar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1 - fr, GridUnitType.Star) });
-                var track = new Border { CornerRadius = new CornerRadius(2), Background = HexBr("#1F2430") }; Grid.SetColumnSpan(track, 2); bar.Children.Add(track);
-                bar.Children.Add(new Border { CornerRadius = new CornerRadius(2), Background = HexBr("#4C8DFF") });
+                var track = new Border { CornerRadius = new CornerRadius(2), Background = HexBr("#1E1E22") }; Grid.SetColumnSpan(track, 2); bar.Children.Add(track);
+                bar.Children.Add(new Border { CornerRadius = new CornerRadius(2), Background = HexBr("#7B61FF") });
                 mid.Children.Add(bar);
                 var cnt = new TextBlock { Text = gr.Count().ToString(), FontWeight = FontWeights.SemiBold, FontSize = 13, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
                 Grid.SetColumn(mid, 1); Grid.SetColumn(cnt, 2);
@@ -392,7 +392,7 @@ namespace TynoRec
         {
             qChips.Children.Clear();
             foreach (var t in new[] { cfg.Res + "p", cfg.Fps + " FPS", cfg.Mbps + " Mbps", (cfg.Codec ?? "h264").ToUpper(), cfg.Encoder == "CPU" ? "CPU" : "GPU" })
-                qChips.Children.Add(new Border { Background = HexBr("#1B202B"), BorderBrush = HexBr("#2A3141"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(11, 5, 11, 5), Margin = new Thickness(0, 0, 8, 0), Child = new TextBlock { Text = t, FontSize = 12, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0) } });
+                qChips.Children.Add(new Border { Background = HexBr("#18181B"), BorderBrush = HexBr("#2E2E34"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(11, 5, 11, 5), Margin = new Thickness(0, 0, 8, 0), Child = new TextBlock { Text = t, FontSize = 12, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0) } });
         }
 
         void HomeSeeAll(object s, RoutedEventArgs e) => Nav(nLib, e);
@@ -515,9 +515,9 @@ namespace TynoRec
             pLib.Visibility = t == "lib" ? Visibility.Visible : Visibility.Collapsed;
             foreach (var (b, k) in new[] { (nRec, "rec"), (nQual, "qual"), (nLib, "lib"), (nSet, "set") })
             {
-                b.Background = k == t ? new SolidColorBrush(Color.FromRgb(0x16, 0x28, 0x4A)) : Brushes.Transparent;
-                b.Foreground = k == t ? Brushes.White : new SolidColorBrush(Color.FromRgb(0x9A, 0xA2, 0xB6));
-                b.BorderBrush = k == t ? new SolidColorBrush(Color.FromRgb(0x4C, 0x8D, 0xFF)) : Brushes.Transparent;
+                b.Background = k == t ? new SolidColorBrush(Color.FromRgb(0x23, 0x1E, 0x48)) : Brushes.Transparent;
+                b.Foreground = k == t ? Brushes.White : new SolidColorBrush(Color.FromRgb(0x7C, 0x7C, 0x86));
+                b.BorderBrush = k == t ? new SolidColorBrush(Color.FromRgb(0x7B, 0x61, 0xFF)) : Brushes.Transparent;
             }
             if (!wasShown) Enter(target);
             if (t == "lib") LibRefresh(null, null);
@@ -525,7 +525,7 @@ namespace TynoRec
             if (t == "set") { _ = FillSetCombos(); _ = StoreInfo(); }
         }
 
-        static Opt O(string t, object v, Brush c = null) => new Opt { T = t, V = v, C = c ?? new SolidColorBrush(Color.FromRgb(0xF1, 0xF4, 0xFA)) };
+        static Opt O(string t, object v, Brush c = null) => new Opt { T = t, V = v, C = c ?? new SolidColorBrush(Color.FromRgb(0xF4, 0xF4, 0xF5)) };
         static readonly Brush Red = new SolidColorBrush(Color.FromRgb(0xE5, 0x5B, 0x5B)), Org = new SolidColorBrush(Color.FromRgb(0xD9, 0x9A, 0x00));
 
         void InitQual()
@@ -584,8 +584,8 @@ namespace TynoRec
             var cards = new[] { qLow, qStd, qHigh, qCus };
             for (int i = 0; i < 4; i++)
             {
-                cards[i].BorderBrush = new SolidColorBrush(i == cfg.Mode ? Color.FromRgb(0x4C, 0x8D, 0xFF) : Color.FromRgb(0x26, 0x2D, 0x3C));
-                cards[i].Background = new SolidColorBrush(i == cfg.Mode ? Color.FromRgb(0x14, 0x26, 0x4A) : Color.FromRgb(0x12, 0x15, 0x1C));
+                cards[i].BorderBrush = new SolidColorBrush(i == cfg.Mode ? Color.FromRgb(0x7B, 0x61, 0xFF) : Color.FromRgb(0x27, 0x27, 0x2C));
+                cards[i].Background = new SolidColorBrush(i == cfg.Mode ? Color.FromRgb(0x23, 0x1E, 0x48) : Color.FromRgb(0x11, 0x11, 0x13));
             }
             rowCustom.Visibility = cfg.Mode == 3 ? Visibility.Visible : Visibility.Collapsed;
             cGpu.IsEnabled = cfg.Encoder != "CPU"; cQ.IsEnabled = cfg.Encoder != "CPU";
@@ -1240,9 +1240,9 @@ namespace TynoRec
         {
             bool on = cap != null;
             nowLbl.Text = on ? (recStart != null ? "Enregistrement en cours" : "Capture en cours") : "Capture inactive";
-            nowLbl.Foreground = new SolidColorBrush(on ? Color.FromRgb(0x3D, 0xDC, 0x84) : Color.FromRgb(0x8B, 0x93, 0xA7));
+            nowLbl.Foreground = new SolidColorBrush(on ? Color.FromRgb(0x3D, 0xDC, 0x84) : Color.FromRgb(0x7C, 0x7C, 0x86));
             nowGame.Text = on ? lastGame : "—";
-            nowGame.Foreground = new SolidColorBrush(on ? Colors.White : Color.FromRgb(0x7A, 0x82, 0x96));
+            nowGame.Foreground = new SolidColorBrush(on ? Colors.White : Color.FromRgb(0x6E, 0x6E, 0x78));
             if (capPanel.Visibility == Visibility.Visible) FillCap();
         }
 
@@ -1252,7 +1252,7 @@ namespace TynoRec
             capToggle.Content = on ? "ON" : "OFF";
             capGame.Text = on ? lastGame : "Aucun jeu en capture";
             capState.Text = starting ? "Démarrage…" : on ? (recStart != null ? "● Enregistrement long en cours" : $"● Replay buffer actif ({cfg.BufSec} s)") : "Capture désactivée";
-            capTile.BorderBrush = new SolidColorBrush(on ? Color.FromRgb(0x3D, 0xDC, 0x84) : Color.FromRgb(0x2A, 0x31, 0x41));
+            capTile.BorderBrush = new SolidColorBrush(on ? Color.FromRgb(0x3D, 0xDC, 0x84) : Color.FromRgb(0x2E, 0x2E, 0x34));
             capSrc.Text = screenNames != null && cfg.Monitor < screenNames.Count ? screenNames[cfg.Monitor] : cfg.Monitor == 0 ? "Écran principal" : $"Écran {cfg.Monitor}";
             var p = Cur(); capQual.Text = $"{p.H}p {p.Fps} FPS";
             capAud.Text = string.IsNullOrWhiteSpace(cfg.Audio) ? "Désactivé" : cfg.Audio;
@@ -1358,8 +1358,8 @@ namespace TynoRec
             foreach (var (text, sel, pick) in items)
             {
                 var dp = new DockPanel();
-                if (sel) { var ck = new TextBlock { Text = "✓", Foreground = new SolidColorBrush(Color.FromRgb(0x9D, 0xC1, 0xFF)), Margin = new Thickness(10, 0, 0, 0) }; DockPanel.SetDock(ck, Dock.Right); dp.Children.Add(ck); }
-                dp.Children.Add(new TextBlock { Text = text, Margin = new Thickness(0), TextTrimming = TextTrimming.CharacterEllipsis, Foreground = sel ? new SolidColorBrush(Color.FromRgb(0x9D, 0xC1, 0xFF)) : new SolidColorBrush(Color.FromRgb(0xF1, 0xF4, 0xFA)) });
+                if (sel) { var ck = new TextBlock { Text = "✓", Foreground = new SolidColorBrush(Color.FromRgb(0xC4, 0xB8, 0xFF)), Margin = new Thickness(10, 0, 0, 0) }; DockPanel.SetDock(ck, Dock.Right); dp.Children.Add(ck); }
+                dp.Children.Add(new TextBlock { Text = text, Margin = new Thickness(0), TextTrimming = TextTrimming.CharacterEllipsis, Foreground = sel ? new SolidColorBrush(Color.FromRgb(0xC4, 0xB8, 0xFF)) : new SolidColorBrush(Color.FromRgb(0xF4, 0xF4, 0xF5)) });
                 var b = new Button { Style = (Style)FindResource("Chip"), Content = dp, Margin = new Thickness(0, 0, 0, 2) };
                 b.Click += (_, _) => pick();
                 host.Children.Add(b);
@@ -1468,7 +1468,7 @@ namespace TynoRec
                 : cap == null ? "Inactif"
                 : recStart != null ? $"● Enregistrement {(DateTime.Now - recStart.Value):mm\\:ss}"
                 : $"Replay buffer actif ({cfg.BufSec}s)";
-            var dotCol = cap == null ? Color.FromRgb(0x59, 0x62, 0x77) : recStart != null ? Color.FromRgb(0xFF, 0x4D, 0x6A) : Color.FromRgb(0x3D, 0xDC, 0x84);
+            var dotCol = cap == null ? Color.FromRgb(0x55, 0x55, 0x5E) : recStart != null ? Color.FromRgb(0xFF, 0x4D, 0x6A) : Color.FromRgb(0x3D, 0xDC, 0x84);
             dot.Fill = new SolidColorBrush(dotCol); DotFx(cap == null ? "off" : recStart != null ? "rec" : "on", dotCol);
             info.Text = $"{p.Name}" + (gpuDone ? $" · encodeur {Encoder()}" : "") + (cap != null ? $" · {tierName}" : "");
         }
@@ -1904,7 +1904,7 @@ namespace TynoRec
         bool Confirm(string title, string msg, string yes, string emoji)
         {
             bool ok = false;
-            var w = new Window { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner, WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent, ResizeMode = ResizeMode.NoResize, SizeToContent = SizeToContent.WidthAndHeight, ShowInTaskbar = false, Foreground = new SolidColorBrush(Color.FromRgb(0xF1, 0xF4, 0xFA)), FontFamily = FontFamily, FontSize = 14 };
+            var w = new Window { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner, WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent, ResizeMode = ResizeMode.NoResize, SizeToContent = SizeToContent.WidthAndHeight, ShowInTaskbar = false, Foreground = new SolidColorBrush(Color.FromRgb(0xF4, 0xF4, 0xF5)), FontFamily = FontFamily, FontSize = 14 };
             var bYes = new Button { Content = yes, MinWidth = 110, Padding = new Thickness(20, 9, 20, 9), Margin = new Thickness(0), IsDefault = true, Style = (Style)FindResource("Dan") };
             var bNo = new Button { Content = "Annuler", MinWidth = 110, Padding = new Thickness(20, 9, 20, 9), Margin = new Thickness(0, 0, 10, 0), IsCancel = true };
             if (TryFindResource(typeof(Button)) is Style bs) bNo.Style = bs;
@@ -1915,10 +1915,10 @@ namespace TynoRec
             var ico = new Border { Width = 46, Height = 46, CornerRadius = new CornerRadius(23), Background = new SolidColorBrush(Color.FromRgb(0x2A, 0x16, 0x20)), Margin = new Thickness(0, 0, 16, 0), VerticalAlignment = VerticalAlignment.Top, Child = new TextBlock { Text = emoji, FontSize = 20, Margin = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
             var txt = new StackPanel();
             txt.Children.Add(new TextBlock { Text = title, FontSize = 19, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 6) });
-            txt.Children.Add(new TextBlock { Text = msg, FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0xA3, 0xAA, 0xBC)), TextWrapping = TextWrapping.Wrap, MaxWidth = 300, Margin = new Thickness(0) });
+            txt.Children.Add(new TextBlock { Text = msg, FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0x9A, 0x9A, 0xA4)), TextWrapping = TextWrapping.Wrap, MaxWidth = 300, Margin = new Thickness(0) });
             var row = new StackPanel { Orientation = Orientation.Horizontal }; row.Children.Add(ico); row.Children.Add(txt);
             var root = new StackPanel(); root.Children.Add(row); root.Children.Add(btns);
-            w.Content = new Border { Background = new SolidColorBrush(Color.FromRgb(0x12, 0x15, 0x1C)), BorderBrush = new SolidColorBrush(Color.FromRgb(0x2A, 0x31, 0x41)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(16), Padding = new Thickness(26), Margin = new Thickness(24), Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 28, ShadowDepth = 0, Opacity = 0.6 }, Child = root };
+            w.Content = new Border { Background = new SolidColorBrush(Color.FromRgb(0x11, 0x11, 0x13)), BorderBrush = new SolidColorBrush(Color.FromRgb(0x2E, 0x2E, 0x34)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(16), Padding = new Thickness(26), Margin = new Thickness(24), Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 28, ShadowDepth = 0, Opacity = 0.6 }, Child = root };
             w.MouseLeftButtonDown += (_, e) => { if (e.ButtonState == MouseButtonState.Pressed) w.DragMove(); };
             w.ShowDialog();
             return ok;
@@ -1930,13 +1930,13 @@ namespace TynoRec
             if (!UiLive) return;
             try
             {
-                var w = new Window { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner, WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent, ResizeMode = ResizeMode.NoResize, SizeToContent = SizeToContent.WidthAndHeight, ShowInTaskbar = false, ShowActivated = false, Opacity = 0, Foreground = new SolidColorBrush(Color.FromRgb(0xF1, 0xF4, 0xFA)), FontFamily = FontFamily, FontSize = 14 };
+                var w = new Window { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner, WindowStyle = WindowStyle.None, AllowsTransparency = true, Background = Brushes.Transparent, ResizeMode = ResizeMode.NoResize, SizeToContent = SizeToContent.WidthAndHeight, ShowInTaskbar = false, ShowActivated = false, Opacity = 0, Foreground = new SolidColorBrush(Color.FromRgb(0xF4, 0xF4, 0xF5)), FontFamily = FontFamily, FontSize = 14 };
                 var ico = new Border { Width = 42, Height = 42, CornerRadius = new CornerRadius(21), Background = new SolidColorBrush(Color.FromRgb(0x14, 0x2B, 0x20)), Margin = new Thickness(0, 0, 14, 0), VerticalAlignment = VerticalAlignment.Center, Child = new TextBlock { Text = emoji, FontSize = 19, Margin = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } };
                 var txt = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
                 txt.Children.Add(new TextBlock { Text = title, FontSize = 17, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 3) });
-                txt.Children.Add(new TextBlock { Text = msg, FontSize = 12.5, Foreground = new SolidColorBrush(Color.FromRgb(0xA3, 0xAA, 0xBC)), TextWrapping = TextWrapping.Wrap, MaxWidth = 280, Margin = new Thickness(0) });
+                txt.Children.Add(new TextBlock { Text = msg, FontSize = 12.5, Foreground = new SolidColorBrush(Color.FromRgb(0x9A, 0x9A, 0xA4)), TextWrapping = TextWrapping.Wrap, MaxWidth = 280, Margin = new Thickness(0) });
                 var row = new StackPanel { Orientation = Orientation.Horizontal }; row.Children.Add(ico); row.Children.Add(txt);
-                w.Content = new Border { Background = new SolidColorBrush(Color.FromRgb(0x12, 0x15, 0x1C)), BorderBrush = new SolidColorBrush(Color.FromRgb(0x3D, 0xDC, 0x84)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(16), Padding = new Thickness(22, 18, 26, 18), Margin = new Thickness(22), Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 24, ShadowDepth = 0, Opacity = 0.55 }, Child = row };
+                w.Content = new Border { Background = new SolidColorBrush(Color.FromRgb(0x11, 0x11, 0x13)), BorderBrush = new SolidColorBrush(Color.FromRgb(0x3D, 0xDC, 0x84)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(16), Padding = new Thickness(22, 18, 26, 18), Margin = new Thickness(22), Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 24, ShadowDepth = 0, Opacity = 0.55 }, Child = row };
                 w.MouseLeftButtonDown += (_, _) => { try { w.Close(); } catch { } };
                 w.Show();
                 w.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)));
@@ -2201,14 +2201,14 @@ namespace TynoRec
             double step = steps[^1];
             foreach (var st in steps) if (st / d * w >= 80) { step = st; break; }
             double minor = step / 5;
-            var tickBrush = new SolidColorBrush(Color.FromRgb(0x3D, 0x46, 0x59));
+            var tickBrush = new SolidColorBrush(Color.FromRgb(0x3A, 0x3A, 0x42));
             for (int i = 0; i * minor <= d + 0.001; i++)
             {
                 double t = i * minor, x = Math.Min(w - 0.5, t / d * w); bool major = i % 5 == 0;
                 var ln = new System.Windows.Shapes.Rectangle { Width = 1, Height = major ? 14 : 7, Fill = tickBrush };
                 Canvas.SetLeft(ln, x); Canvas.SetTop(ln, 30 - ln.Height); ruler.Children.Add(ln);
                 if (!major) continue;
-                var tb = new TextBlock { Text = Fmt(t), FontSize = 11, Margin = new Thickness(0), Foreground = new SolidColorBrush(Color.FromRgb(0x8B, 0x93, 0xA7)) };
+                var tb = new TextBlock { Text = Fmt(t), FontSize = 11, Margin = new Thickness(0), Foreground = new SolidColorBrush(Color.FromRgb(0x7C, 0x7C, 0x86)) };
                 tb.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                 Canvas.SetLeft(tb, Math.Max(0, Math.Min(w - tb.DesiredSize.Width, x - tb.DesiredSize.Width / 2))); Canvas.SetTop(tb, 0);
                 ruler.Children.Add(tb);
@@ -2514,7 +2514,7 @@ namespace TynoRec
                 }
             }
             catch { }
-            avBtn.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x4C, 0x8D, 0xFF));
+            avBtn.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x7B, 0x61, 0xFF));
             avLetter.Visibility = Visibility.Visible;
         }
         void AvPick(object s, RoutedEventArgs e)
@@ -2551,7 +2551,7 @@ namespace TynoRec
             avPop.IsOpen = false; avSub.IsOpen = false;
             hkPanel.Visibility = Visibility.Collapsed; capPanel.Visibility = Visibility.Collapsed;
             pRec.Visibility = pQual.Visibility = pSet.Visibility = pLib.Visibility = Visibility.Collapsed;
-            foreach (var b in new[] { nRec, nQual, nLib, nSet }) { b.Background = Brushes.Transparent; b.Foreground = new SolidColorBrush(Color.FromRgb(0x9A, 0xA2, 0xB6)); }
+            foreach (var b in new[] { nRec, nQual, nLib, nSet }) { b.Background = Brushes.Transparent; b.Foreground = new SolidColorBrush(Color.FromRgb(0x7C, 0x7C, 0x86)); }
             pProfile.Visibility = Visibility.Visible; ProfRefresh();
             if (profT == null) { profT = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) }; profT.Tick += (_, _) => { if (pProfile.Visibility != Visibility.Visible) profT.Stop(); else BubbleUpdate(); }; }
             profT.Start();
@@ -2615,7 +2615,7 @@ namespace TynoRec
                 }
             }
             catch { }
-            banner.Background = new SolidColorBrush(Color.FromRgb(0x24, 0x2A, 0x38)); banHint.Visibility = Visibility.Visible;
+            banner.Background = new SolidColorBrush(Color.FromRgb(0x1E, 0x1E, 0x22)); banHint.Visibility = Visibility.Visible;
         }
         void BannerPick(object s, MouseButtonEventArgs e)
         {

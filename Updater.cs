@@ -270,13 +270,13 @@ namespace TynoRec
         Button MakeButton(string text, bool primary)
         {
             Brush bg = primary
-                ? new LinearGradientBrush(Color.FromRgb(0x5B, 0x9B, 0xFF), Color.FromRgb(0x3A, 0x6F, 0xF0), new Point(0, 0), new Point(1, 1))
-                : Hx("#1F2430");
+                ? new LinearGradientBrush(Color.FromRgb(0x8C, 0x75, 0xFF), Color.FromRgb(0x62, 0x47, 0xF0), new Point(0, 0), new Point(1, 1))
+                : Hx("#1E1E22");
             return new Button
             {
                 Content = text, Template = (ControlTemplate)XamlReader.Parse(Tpl), Cursor = Cursors.Hand,
-                Background = bg, BorderBrush = primary ? Brushes.Transparent : Hx("#2D3445"), BorderThickness = new Thickness(primary ? 0 : 1),
-                Foreground = primary ? Brushes.White : Hx("#B7BDCC"), FontWeight = FontWeights.SemiBold, FontSize = 13.5,
+                Background = bg, BorderBrush = primary ? Brushes.Transparent : Hx("#2E2E34"), BorderThickness = new Thickness(primary ? 0 : 1),
+                Foreground = primary ? Brushes.White : Hx("#B6B6BF"), FontWeight = FontWeights.SemiBold, FontSize = 13.5,
                 Padding = new Thickness(22, 10, 22, 10), Margin = new Thickness(primary ? 10 : 0, 0, 0, 0), Focusable = false
             };
         }
@@ -288,7 +288,7 @@ namespace TynoRec
         {
             WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent; ResizeMode = ResizeMode.NoResize;
             SizeToContent = SizeToContent.Height; Width = 448; WindowStartupLocation = WindowStartupLocation.CenterScreen; Topmost = true;
-            FontFamily = new FontFamily("Segoe UI Variable Display, Segoe UI"); Foreground = Hx("#F1F4FA"); Title = "TynoRec — mise à jour";
+            FontFamily = new FontFamily("Segoe UI Variable Display, Segoe UI"); Foreground = Hx("#F4F4F5"); Title = "TynoRec — mise à jour";
 
             var body = new StackPanel { Margin = new Thickness(26, 24, 26, 22) };
 
@@ -301,16 +301,16 @@ namespace TynoRec
             head.Children.Add(logo);
             var titles = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             titles.Children.Add(new TextBlock { Text = title, FontSize = 19, FontWeight = FontWeights.SemiBold });
-            titles.Children.Add(new TextBlock { Text = sub, FontSize = 12.5, Foreground = Hx("#8B93A7"), Margin = new Thickness(0, 2, 0, 0), TextWrapping = TextWrapping.Wrap });
+            titles.Children.Add(new TextBlock { Text = sub, FontSize = 12.5, Foreground = Hx("#7C7C86"), Margin = new Thickness(0, 2, 0, 0), TextWrapping = TextWrapping.Wrap });
             Grid.SetColumn(titles, 1); head.Children.Add(titles);
             body.Children.Add(head);
 
             // pastille de version (absente pour un simple téléchargement)
             if (pillRight != null)
             {
-                var pill = new Border { CornerRadius = new CornerRadius(8), Background = Hx("#16284A"), Padding = new Thickness(12, 6, 12, 6), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 18, 0, 0) };
-                var pt = new TextBlock { FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = Hx("#6FA3FF") };
-                pt.Inlines.Add(new System.Windows.Documents.Run(pillLeft) { Foreground = Hx("#8B93A7") });
+                var pill = new Border { CornerRadius = new CornerRadius(8), Background = Hx("#231E48"), Padding = new Thickness(12, 6, 12, 6), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 18, 0, 0) };
+                var pt = new TextBlock { FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = Hx("#A596FF") };
+                pt.Inlines.Add(new System.Windows.Documents.Run(pillLeft) { Foreground = Hx("#7C7C86") });
                 pt.Inlines.Add(new System.Windows.Documents.Run("   →   "));
                 pt.Inlines.Add(new System.Windows.Documents.Run(pillRight));
                 pill.Child = pt;
@@ -320,23 +320,23 @@ namespace TynoRec
             // nouveautés (seulement s'il y en a)
             if (!string.IsNullOrWhiteSpace(notes))
             {
-                var nb = new Border { CornerRadius = new CornerRadius(10), Background = Hx("#171B24"), BorderBrush = Hx("#232A38"), BorderThickness = new Thickness(1), Margin = new Thickness(0, 14, 0, 0) };
+                var nb = new Border { CornerRadius = new CornerRadius(10), Background = Hx("#18181B"), BorderBrush = Hx("#1E1E22"), BorderThickness = new Thickness(1), Margin = new Thickness(0, 14, 0, 0) };
                 var sv = new ScrollViewer { MaxHeight = 130, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Padding = new Thickness(14, 10, 14, 10) };
-                sv.Content = new TextBlock { Text = notes, TextWrapping = TextWrapping.Wrap, FontSize = 12.5, Foreground = Hx("#B7BDCC"), LineHeight = 19 };
+                sv.Content = new TextBlock { Text = notes, TextWrapping = TextWrapping.Wrap, FontSize = 12.5, Foreground = Hx("#B6B6BF"), LineHeight = 19 };
                 nb.Child = sv;
                 body.Children.Add(nb);
             }
 
             // progression (cachée tant que l'utilisateur n'a pas cliqué)
             progress = new StackPanel { Margin = new Thickness(0, 18, 0, 0), Visibility = Visibility.Collapsed };
-            status = new TextBlock { Text = "Téléchargement…", FontSize = 12.5, Foreground = Hx("#B7BDCC"), Margin = new Thickness(0, 0, 0, 8) };
+            status = new TextBlock { Text = "Téléchargement…", FontSize = 12.5, Foreground = Hx("#B6B6BF"), Margin = new Thickness(0, 0, 0, 8) };
             progress.Children.Add(status);
-            var track = new Border { Height = 6, CornerRadius = new CornerRadius(3), Background = Hx("#262D3C"), ClipToBounds = true };
+            var track = new Border { Height = 6, CornerRadius = new CornerRadius(3), Background = Hx("#27272C"), ClipToBounds = true };
             bar = new Grid();
             c1 = new ColumnDefinition { Width = new GridLength(0.0001, GridUnitType.Star) };
             c2 = new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) };
             bar.ColumnDefinitions.Add(c1); bar.ColumnDefinitions.Add(c2);
-            bar.Children.Add(new Border { CornerRadius = new CornerRadius(3), Background = new LinearGradientBrush(Color.FromRgb(0x5B, 0x9B, 0xFF), Color.FromRgb(0x3A, 0x6F, 0xF0), 0) });
+            bar.Children.Add(new Border { CornerRadius = new CornerRadius(3), Background = new LinearGradientBrush(Color.FromRgb(0x8C, 0x75, 0xFF), Color.FromRgb(0x62, 0x47, 0xF0), 0) });
             track.Child = bar;
             progress.Children.Add(track);
             body.Children.Add(progress);
@@ -352,8 +352,8 @@ namespace TynoRec
 
             Content = new Border
             {
-                Margin = new Thickness(16), CornerRadius = new CornerRadius(16), Background = Hx("#12151C"),
-                BorderBrush = Hx("#2A3141"), BorderThickness = new Thickness(1), Child = body,
+                Margin = new Thickness(16), CornerRadius = new CornerRadius(16), Background = Hx("#111113"),
+                BorderBrush = Hx("#2E2E34"), BorderThickness = new Thickness(1), Child = body,
                 Effect = new DropShadowEffect { Color = Colors.Black, BlurRadius = 28, ShadowDepth = 0, Opacity = 0.55 }
             };
 

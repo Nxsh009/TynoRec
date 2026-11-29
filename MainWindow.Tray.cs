@@ -134,7 +134,7 @@ namespace TynoRec
             string state; Brush dot;
             if (recStart != null) { state = "Enregistrement en cours"; dot = Hx("#FF5C73"); }
             else if (cap != null) { state = "Capture active"; dot = Hx("#4ADE80"); }
-            else { state = "Capture arrêtée"; dot = Hx("#8B93A7"); }
+            else { state = "Capture arrêtée"; dot = Hx("#7C7C86"); }
             var head = new Grid { Margin = new Thickness(6, 4, 6, 8) };
             head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             head.ColumnDefinitions.Add(new ColumnDefinition());
@@ -143,8 +143,8 @@ namespace TynoRec
             RenderOptions.SetBitmapScalingMode(logo, BitmapScalingMode.HighQuality);
             head.Children.Add(logo);
             var names = new StackPanel { Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-            names.Children.Add(new TextBlock { Text = "TynoRec", FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Hx("#F1F4FA") });
-            var st = new TextBlock { FontSize = 12, Foreground = Hx("#9AA2B6"), Margin = new Thickness(0, 1, 0, 0) };
+            names.Children.Add(new TextBlock { Text = "TynoRec", FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Hx("#F4F4F5") });
+            var st = new TextBlock { FontSize = 12, Foreground = Hx("#7C7C86"), Margin = new Thickness(0, 1, 0, 0) };
             st.Inlines.Add(new System.Windows.Documents.Run("● ") { Foreground = dot });
             st.Inlines.Add(new System.Windows.Documents.Run(state));
             names.Children.Add(st);
@@ -161,26 +161,26 @@ namespace TynoRec
 
             var card = new Border
             {
-                Width = 270, Background = Hx("#12151C"), BorderBrush = Hx("#2A3141"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(14), Padding = new Thickness(8),
+                Width = 270, Background = Hx("#111113"), BorderBrush = Hx("#2E2E34"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(14), Padding = new Thickness(8),
                 Effect = new DropShadowEffect { BlurRadius = 20, ShadowDepth = 3, Opacity = 0.55, Color = Colors.Black }, Child = root
             };
             w.Content = new Grid { Margin = new Thickness(14), Children = { card } };
             return w;
         }
 
-        static Border Sep() => new Border { Height = 1, Background = Hx("#1F2430"), Margin = new Thickness(6, 4, 6, 4) };
+        static Border Sep() => new Border { Height = 1, Background = Hx("#1E1E22"), Margin = new Thickness(6, 4, 6, 4) };
 
         Border Item(Window w, string glyph, string text, Action act, bool danger = false, bool enabled = true)
         {
-            var ic = new TextBlock { Text = glyph, FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 15, Width = 22, VerticalAlignment = VerticalAlignment.Center, Foreground = danger ? Hx("#FF8097") : Hx("#9DC1FF") };
-            var tx = new TextBlock { Text = text, FontSize = 13.5, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0), Foreground = danger ? Hx("#FF8097") : Hx("#F1F4FA") };
+            var ic = new TextBlock { Text = glyph, FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 15, Width = 22, VerticalAlignment = VerticalAlignment.Center, Foreground = danger ? Hx("#FF8097") : Hx("#C4B8FF") };
+            var tx = new TextBlock { Text = text, FontSize = 13.5, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 0, 0), Foreground = danger ? Hx("#FF8097") : Hx("#F4F4F5") };
             var sp = new StackPanel { Orientation = Orientation.Horizontal };
             sp.Children.Add(ic); sp.Children.Add(tx);
             var b = new Border { Background = Brushes.Transparent, CornerRadius = new CornerRadius(8), Padding = new Thickness(12, 9, 12, 9), Margin = new Thickness(0, 1, 0, 1), Child = sp, Opacity = enabled ? 1 : 0.4 };
             if (enabled)
             {
                 b.Cursor = Cursors.Hand;
-                var hover = Hx(danger ? "#2A1620" : "#1B202B");
+                var hover = Hx(danger ? "#2A1620" : "#18181B");
                 b.MouseEnter += (_, _) => b.Background = hover;
                 b.MouseLeave += (_, _) => b.Background = Brushes.Transparent;
                 b.MouseLeftButtonUp += (_, _) => { try { w.Close(); } catch { } Dispatcher.BeginInvoke(act); };
